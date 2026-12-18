@@ -22,6 +22,18 @@ def most_expensive(items):
     return top(pairs)
 
 
+def average_sell(items):
+    totals = {}
+    counts = {}
+    for item in items:
+        if item["sell"] == "NA":
+            continue
+        c = item["category"]
+        totals[c] = totals.get(c, 0) + int(item["sell"])
+        counts[c] = counts.get(c, 0) + 1
+    return {c: totals[c] / counts[c] for c in totals}
+
+
 def main():
     items = load()
     print("1. Biggest categories")
@@ -31,6 +43,13 @@ def main():
     print("\n2. Most expensive (buy)")
     for name, price in most_expensive(items):
         print(f"   {name:<28}{price:>12,}")
+
+    print("\n3. Average sell per category")
+    avg = average_sell(items)
+    best = max(avg, key=avg.get)
+    worst = min(avg, key=avg.get)
+    print(f"   Most:  {best:<20}{avg[best]:>10,.0f}")
+    print(f"   Least: {worst:<20}{avg[worst]:>10,.0f}")
 
 
 main()
