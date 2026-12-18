@@ -33,6 +33,7 @@ def average_sell(items):
         counts[c] = counts.get(c, 0) + 1
     return {c: totals[c] / counts[c] for c in totals}
 
+
 def the_rule(items):
     ratios = []
     for item in items:
@@ -40,6 +41,7 @@ def the_rule(items):
             ratios.append(int(item["buy"]) / int(item["sell"]))
     exact = sum(1 for r in ratios if r == 4)
     return len(ratios), exact, min(ratios), max(ratios)
+
 
 def not_for_sale(items):
     counts = {}
@@ -51,7 +53,12 @@ def not_for_sale(items):
 
 def main():
     items = load()
-    print("1. Biggest categories")
+    print("=" * 44)
+    print(f" ACNH ECONOMY REPORT   {len(items):,} items")
+    print("=" * 44)
+
+    print("\n1. Biggest categories")
+
     for name, count in top(list(categories(items).items())):
         print(f"   {name:<20}{count:>8,}")
 
@@ -77,5 +84,6 @@ def main():
     name, count = top(list(not_for_sale(items).items()), 1)[0]
     print(f"   {name}: {count:,} items")
 
+    print("=" * 44)
 
 main()
