@@ -41,6 +41,14 @@ def the_rule(items):
     exact = sum(1 for r in ratios if r == 4)
     return len(ratios), exact, min(ratios), max(ratios)
 
+def not_for_sale(items):
+    counts = {}
+    for item in items:
+        if item["buy"] == "NA":
+            counts[item["category"]] = counts.get(item["category"], 0) + 1
+    return counts
+
+
 def main():
     items = load()
     print("1. Biggest categories")
@@ -64,6 +72,10 @@ def main():
     print(f"   buy/sell ranges from {low:.2f} to {high:.2f}")
     print("   Selling back gives only 25%, so buying and")
     print("   reselling can never make money.")
+
+    print("\n5. Which category has the most items you cannot buy?")
+    name, count = top(list(not_for_sale(items).items()), 1)[0]
+    print(f"   {name}: {count:,} items")
 
 
 main()
