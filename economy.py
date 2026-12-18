@@ -33,6 +33,13 @@ def average_sell(items):
         counts[c] = counts.get(c, 0) + 1
     return {c: totals[c] / counts[c] for c in totals}
 
+def the_rule(items):
+    ratios = []
+    for item in items:
+        if item["buy"] != "NA" and item["sell"] != "NA" and int(item["sell"]) > 0:
+            ratios.append(int(item["buy"]) / int(item["sell"]))
+    exact = sum(1 for r in ratios if r == 4)
+    return len(ratios), exact, min(ratios), max(ratios)
 
 def main():
     items = load()
@@ -50,6 +57,13 @@ def main():
     worst = min(avg, key=avg.get)
     print(f"   Most:  {best:<20}{avg[best]:>10,.0f}")
     print(f"   Least: {worst:<20}{avg[worst]:>10,.0f}")
+
+    print("\n4. The rule")
+    total, exact, low, high = the_rule(items)
+    print(f"   {exact:,} of {total:,} items: buy = 4 x sell")
+    print(f"   buy/sell ranges from {low:.2f} to {high:.2f}")
+    print("   Selling back gives only 25%, so buying and")
+    print("   reselling can never make money.")
 
 
 main()
